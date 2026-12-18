@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Discover fashion, footwear, watches, perfumes and accessories at Al Jazeera Collection.">
+<title>Al Jazeera Collection | Luxury Fashion</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--gold:#c9a45c;--cream:#f5f0e6;--muted:#b8ad9b;--line:#3b3224}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:5;background:#101010ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{color:var(--gold);font-family:Georgia,serif;font-size:21px;letter-spacing:2px;font-weight:bold}.brand small{display:block;font:9px Arial;letter-spacing:5px;text-align:center;margin-top:4px}
+.navlinks{display:flex;gap:22px;color:#ddd;font-size:13px}.navlinks a:hover{color:var(--gold)}
+.cartbtn,.goldbtn{border:0;background:var(--gold);color:#15120d;padding:11px 17px;border-radius:3px;font-weight:bold;cursor:pointer}
+.hero{max-width:1180px;margin:0 auto;padding:72px 22px 55px;display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px}.hero h1{font:clamp(42px,6vw,76px)/.98 Georgia,serif;margin:18px 0}.hero p{color:var(--muted);line-height:1.8;max-width:480px}
+.heroart{min-height:390px;border:1px solid var(--line);background:radial-gradient(ellipse at 55% 35%,#6c542c 0,#302519 28%,#151515 68%);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;position:relative;overflow:hidden}
+.heroart:before{content:"AJ";font:clamp(130px,23vw,260px) Georgia,serif;color:#d6b66d24;position:absolute}
+.heroart div{position:relative}.heroart strong{font:34px Georgia,serif;color:var(--gold);letter-spacing:3px}.heroart span{display:block;margin-top:12px;letter-spacing:4px;font-size:10px}
+section{max-width:1180px;margin:auto;padding:35px 22px}.sectionhead{text-align:center;margin-bottom:25px}.sectionhead small{color:var(--gold);letter-spacing:3px}.sectionhead h2{font:36px Georgia,serif;margin:10px 0}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cat{border:1px solid var(--line);padding:23px 12px;text-align:center;background:linear-gradient(145deg,#211d17,#151515);cursor:pointer;color:var(--cream)}.cat:hover,.cat.active{border-color:var(--gold);color:var(--gold)}.cat b{display:block;font:19px Georgia,serif;margin-bottom:7px}.cat span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:20px 0}.toolbar input,.toolbar select{background:#1a1a1a;border:1px solid var(--line);color:var(--cream);padding:11px;border-radius:3px;min-width:0}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:var(--panel);border:1px solid #302a20;overflow:hidden}.product .visual{height:190px;background:linear-gradient(145deg,#28231b,#111);display:flex;align-items:center;justify-content:center;color:var(--gold);font:22px Georgia,serif;letter-spacing:2px}.product .info{padding:14px}.product h3{font:18px Georgia,serif;margin:0 0 7px}.product p{color:var(--muted);font-size:12px;line-height:1.5;min-height:34px}.price{color:var(--gold);font-weight:bold;margin:12px 0}.product button{width:100%;padding:10px;background:transparent;color:var(--gold);border:1px solid var(--gold);cursor:pointer}.product button:hover{background:var(--gold);color:#111}
+.note{border:1px solid var(--line);padding:18px;color:var(--muted);font-size:13px;line-height:1.7;margin-top:25px}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:35px 22px;text-align:center;color:var(--muted);font-size:12px}footer strong{display:block;color:var(--gold);font:23px Georgia,serif;letter-spacing:2px;margin-bottom:10px}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:10;justify-content:flex-end}.overlay.open{display:flex}.drawer{width:min(430px,100%);background:#171717;height:100%;padding:22px;overflow:auto;border-left:1px solid var(--gold)}.drawerhead{display:flex;justify-content:space-between;align-items:center}.drawer h2{font:27px Georgia,serif}.close{background:none;border:0;color:var(--cream);font-size:25px;cursor:pointer}.cartitem{border-bottom:1px solid var(--line);padding:13px 0;display:flex;justify-content:space-between;gap:10px}.cartitem small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#29241c;border:1px solid var(--line);color:var(--gold);padding:4px 9px;cursor:pointer}
+.formfield{display:block;width:100%;margin:10px 0;background:#222;border:1px solid var(--line);padding:12px;color:white}.total{display:flex;justify-content:space-between;color:var(--gold);font-weight:bold;padding:17px 0}
+.checkout{width:100%;padding:14px;background:#25a45a;color:white;border:0;font-weight:bold;cursor:pointer;border-radius:3px}.empty{color:var(--muted);padding:20px 0}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:45px}.heroart{min-height:250px}.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
+@media(max-width:420px){.products{gap:9px}.product .visual{height:145px}.product .info{padding:10px}.product h3{font-size:16px}.toolbar{flex-direction:column;align-items:stretch}.toolbar input,.toolbar select{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="#">AL JAZEERA<small>COLLECTION</small></a>
+<nav class="navlinks"><a href="#categories">Categories</a><a href="#products">Shop</a><a href="#contact">Contact</a></nav>
+<button class="cartbtn" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button>
+</div></header>
+<main>
+<div class="hero">
+<div><div class="eyebrow">THE NEW LUXURY EDITION</div><h1>Style that<br><i>defines you.</i></h1><p>Discover fashion, footwear, watches, perfumes and accessories — thoughtfully brought together in one collection.</p><a class="goldbtn" href="#products" style="display:inline-block;margin-top:10px">EXPLORE COLLECTION</a></div>
+<div class="heroart"><div><strong>AL JAZEERA</strong><span>COLLECTION · EST. YOUR STYLE</span></div></div>
+</div>
+<section id="categories"><div class="sectionhead"><small>CURATED FOR YOU</small><h2>Shop by Category</h2></div>
+<div class="categories">
+<button class="cat active" onclick="filterCategory('All',this)"><b>All Fashion</b><span>EXPLORE EVERYTHING</span></button>
+<button class="cat" onclick="filterCategory('Men',this)"><b>Men</b><span>MODERN ESSENTIALS</span></button>
+<button class="cat" onclick="filterCategory('Women',this)"><b>Women</b><span>TIMELESS STYLE</span></button>
+<button class="cat" onclick="filterCategory('Kids',this)"><b>Kids</b><span>LITTLE STATEMENTS</span></button>
+<button class="cat" onclick="filterCategory('Shoes',this)"><b>Shoes</b><span>STEP IN STYLE</span></button>
+<button class="cat" onclick="filterCategory('Watches',this)"><b>Watches</b><span>TIMELESS DETAILS</span></button>
+<button class="cat" onclick="filterCategory('Perfumes',this)"><b>Perfumes</b><span>SCENTS TO REMEMBER</span></button>
+<button class="cat" onclick="filterCategory('Accessories',this)"><b>Accessories</b><span>FINISH YOUR LOOK</span></button>
+</div></section>
+<section id="products"><div class="sectionhead"><small>THE COLLECTION</small><h2>Featured Products</h2></div>
+<div class="toolbar"><input id="search" placeholder="Search products..." oninput="renderProducts()"><select id="sort" onchange="renderProducts()"><option value="default">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
+<div class="products" id="productGrid"></div>
+<div class="note"><b style="color:var(--gold)">Store setup note:</b> These are sample listings to demonstrate the store layout. Replace product names, photos, stock and prices with your real products before accepting orders.</div>
+</section>
+<section id="contact"><div class="sectionhead"><small>WE'RE HERE TO HELP</small><h2>Contact & Orders</h2><p style="color:var(--muted)">Questions about a product? Send your order request through WhatsApp.</p><a class="goldbtn" href="https://wa.me/919324604336" target="_blank" rel="noopener">CHAT ON WHATSAPP</a></div></section>
+</main>
+<footer><strong>AL JAZEERA COLLECTION</strong>Elegance in Every Choice.<br><br>© <span id="year"></span> Al Jazeera Collection. All rights reserved.</footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer">
+<div class="drawerhead"><h2>Your Shopping Bag</h2><button class="close" onclick="closeCart()">×</button></div>
+<div id="cartItems"></div><div class="total"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+<input class="formfield" id="customerName" placeholder="Your name">
+<input class="formfield" id="customerAddress" placeholder="Delivery address">
+<input class="formfield" id="customerPincode" placeholder="PIN code">
+<input class="formfield" id="customerNote" placeholder="Any size, colour or order note (optional)">
+<button class="checkout" onclick="checkout()">PLACE ORDER ON WHATSAPP</button>
+<p style="font-size:11px;color:var(--muted);line-height:1.6">Your order request will open in WhatsApp. The order is not confirmed until the store replies and confirms availability, delivery charges and payment method.</p>
+</aside></div>
+<script>
+const WHATSAPP_NUMBER='919324604336';
+const products=[
+{id:1,name:"Men's Premium Shirt",category:"Men",price:799,desc:"Sample listing · add your actual size and colour options."},
+{id:2,name:"Women's Everyday Style",category:"Women",price:999,desc:"Sample listing · replace with your product details."},
+{id:3,name:"Kids' Casual Outfit",category:"Kids",price:599,desc:"Sample listing · add age and size details."},
+{id:4,name:"Classic Everyday Sneakers",category:"Shoes",price:1299,desc:"Sample listing · add available shoe sizes."},
+{id:5,name:"Classic Wrist Watch",category:"Watches",price:1499,desc:"Sample listing · add brand and specifications."},
+{id:6,name:"Signature Fragrance",category:"Perfumes",price:899,desc:"Sample listing · add bottle size and fragrance notes."},
+{id:7,name:"Everyday Handbag",category:"Accessories",price:1099,desc:"Sample listing · add material and dimensions."},
+{id:8,name:"Fashion Accessory Set",category:"Accessories",price:499,desc:"Sample listing · replace with actual item details."}
+];
+let activeCategory='All',cart={};
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+function renderProducts(){
+ let q=document.getElementById('search').value.toLowerCase(),sort=document.getElementById('sort').value;
+ let list=products.filter(p=>(activeCategory==='All'||p.category===activeCategory)&&(p.name+' '+p.category).toLowerCase().includes(q));
+ if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);
+ document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="product"><div class="visual">${p.category.toUpperCase()}</div><div class="info"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}</div><button onclick="addToCart(${p.id})">ADD TO BAG</button></div></article>`).join('')||'<p class="empty">No products found.</p>';
+}
+function filterCategory(cat,el){activeCategory=cat;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderProducts()}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();openCart()}
+function updateCart(){
+ let entries=Object.entries(cart).filter(([id,q])=>q>0),count=entries.reduce((s,[id,q])=>s+q,0),total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ document.getElementById('cartCount').textContent=count;document.getElementById('subtotal').textContent=money(total);
+ document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cartitem"><div><b>${p.name}</b><small>${money(p.price)} each</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(''):'<p class="empty">Your bag is empty. Add a product to get started.</p>';
+}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById('overlay').classList.add('open');updateCart()}
+function closeCart(){document.getElementById('overlay').classList.remove('open')}
+function checkout(){
+ let entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length){alert('Please add a product first.');return}
+ let name=document.getElementById('customerName').value.trim(),address=document.getElementById('customerAddress').value.trim(),pin=document.getElementById('customerPincode').value.trim(),note=document.getElementById('customerNote').value.trim();
+ if(!name||!address||!pin){alert('Please enter your name, delivery address and PIN code.');return}
+ let total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ let lines=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `• ${p.name} × ${q} — ${money(p.price*q)}`}).join('\n');
+ let msg=`Hello Al Jazeera Collection! I would like to place an order:\n\n${lines}\n\nSubtotal: ${money(total)}\n\nName: ${name}\nDelivery address: ${address}\nPIN code: ${pin}\nAdditional note: ${note||'None'}\n\nPlease confirm product availability, delivery charges and payment options.`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+document.getElementById('year').textContent=new Date().getFullYear();renderProducts();updateCart();
+</script>
+</body></html>
